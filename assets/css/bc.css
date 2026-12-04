@@ -333,3 +333,18 @@ img,svg.bc-owl{-webkit-user-drag:none;user-select:none}
   .protected::after{content:'\00a9 Better Connections Limited. Proprietary methodology. Not for redistribution.';display:block;font-size:9px;color:#888;margin-top:8px}
   nav.bc-nav,.nav-drawer,#cookie-banner{display:none !important}
 }
+
+
+/* BOOK A TEAMS CALL (Build 23, 4 Dec 2026) */
+.nav-book{display:none;font-size:0.78rem;padding:0.45rem 1rem;background:transparent;color:var(--lime);border:1px solid var(--lime);border-radius:3px;font-weight:700;letter-spacing:0.02em;white-space:nowrap;text-decoration:none;transition:background 0.2s,transform 0.25s var(--ease-lux)}
+.nav-book:hover{background:rgba(107,140,0,0.12);transform:translateY(-1px)}
+.nav-book .nb-m,.nav-book .nb-s{display:none}
+@media(min-width:960px){.nav-book{display:inline-block}}
+@media(min-width:1100px) and (max-width:1279px){.nav-book .nb-l{display:none}.nav-book .nb-m{display:inline}}
+@media(min-width:960px) and (max-width:1099px){.nav-book{padding:0.45rem 0.7rem}.nav-book .nb-l{display:none}.nav-book .nb-s{display:inline}}
+.drawer-cta-alt{margin-top:0.75rem;background:transparent;color:var(--lime);border:1px solid var(--lime)}
+html.light .drawer-cta-alt{color:var(--lime)}
+.book-box{margin-top:1.5rem;padding:1.3rem;border:1px solid var(--lime);border-radius:4px;background:var(--surface)}
+.book-box h4{font-size:0.95rem;font-weight:600;color:var(--text);margin-bottom:0.5rem}
+.book-box p{font-size:0.85rem;color:var(--text-mid);line-height:1.7;margin:0 0 1rem}
+.book-box a.book-btn{display:inline-block;font-size:0.85rem;font-weight:700;padding:0.6rem 1.2rem;background:var(--lime);color:#f4f3ee;border-radius:3px;text-decoration:none}
