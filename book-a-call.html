@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com; connect-src 'self' https://formspree.io https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; frame-src https://outlook.office.com https://outlook.office365.com https://bookings.cloud.microsoft">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:none">
+<title>Book a Teams call | Better Connected</title>
+<meta name="description" content="Book a 30 minute Microsoft Teams call with a Better Connected account manager. Pick Phil, Charlene or Sean and choose a time that suits you.">
+<link rel="canonical" href="https://betterconnected.biz/book-a-call.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Better Connected">
+<meta property="og:title" content="Book a Teams call | Better Connected">
+<meta property="og:description" content="Book a 30 minute Microsoft Teams call with a Better Connected account manager. Pick Phil, Charlene or Sean and choose a time that suits you.">
+<meta property="og:url" content="https://betterconnected.biz/book-a-call.html">
+<meta property="og:locale" content="en_GB">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/bc.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://betterconnected.biz/"},{"@type":"ListItem","position":2,"name":"Book a call"}]}]}</script>
+<script src="/assets/js/bc.js" defer></script>
+<style>
+.am-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin:2rem 0}
+.am-card{border:1px solid var(--border-mid);border-radius:14px;padding:1.5rem;background:transparent;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:border-color .2s}
+.am-card:hover,.am-card[aria-pressed="true"]{border-color:var(--lime)}
+.am-card h3{font-size:1.15rem;margin-bottom:.35rem}
+.am-card p{font-size:.9rem;color:var(--text-low);margin:0}
+.am-card .am-go{display:inline-block;margin-top:1rem;font-weight:600;color:var(--lime)}
+.slot-note{font-size:.9rem;color:var(--text-low);margin-top:.5rem}
+#booking-wrap{display:none;margin-top:1.5rem}
+#booking-wrap.show{display:block}
+#booking-frame{width:100%;height:1100px;border:1px solid var(--border-mid);border-radius:14px;background:#fff}
+.booking-alt{font-size:.85rem;color:var(--text-low);margin-top:.75rem}
+.simple-foot{text-align:center;font-size:.82rem;color:var(--text-low);padding:2rem 1rem;border-top:1px solid var(--border)}
+.simple-foot a{color:var(--lime)}
+</style>
+</head>
+<body>
+<nav class="bc-nav">
+  <div class="nav-left"><a href="/" aria-label="Better Connected home"><div class="logo-text">Better<span>Connected</span></div></a></div>
+  <ul class="nav-links-desktop"><li><a href="/what-we-do.html">What we do</a></li><li><a href="/schools.html">Schools &amp; Trusts</a></li><li><a href="/the-honest-bit.html">The honest bit</a></li><li><a href="/energy-explained/">Energy explained</a></li><li><a href="/who-we-work-with.html">Who we work with</a></li><li><a href="/about.html">About</a></li><li><a href="https://quotes.betterconnected.biz">Quick quote</a></li></ul>
+  <div class="nav-right">
+    <div class="mode-toggle" onclick="toggleMode()" title="Toggle light or dark mode" role="switch" aria-label="Toggle light or dark mode"><span class="tog-ic">&#127769;</span><div class="trk"><div class="thb"></div></div><span class="tog-ic">&#9728;</span></div>
+    <button class="nav-menu-btn" onclick="openDrawer()">Menu</button>
+    <a class="nav-cta" href="/contact.html" onclick="gtag('event','talk_to_us_click',{location:'top_nav'})">Talk to us</a>
+  </div>
+</nav>
+<div class="nav-drawer" id="nav-drawer">
+  <div class="drawer-header"><div class="nav-left"><div class="owl-panel"><svg class="bc-owl" width="22" height="40" viewBox="0 0 44 80" fill="none" aria-hidden="true"><path class="body" d="M6 16 C6 6 38 6 38 16 L38 62 C38 72 32 76 22 76 C12 76 6 72 6 62 Z"/><circle class="cutout" cx="15" cy="26" r="7.5"/><circle class="cutout" cx="29" cy="26" r="7.5"/><path class="c-restore" d="M29 18.5 L37.5 22 L37.5 30 L29 33.5 L33 26 Z"/><line class="toe" x1="14" y1="76" x2="8" y2="80" stroke-width="3" stroke-linecap="round"/><line class="toe" x1="14" y1="76" x2="14" y2="80" stroke-width="3" stroke-linecap="round"/><line class="toe" x1="14" y1="76" x2="20" y2="80" stroke-width="3" stroke-linecap="round"/><line class="toe" x1="30" y1="76" x2="24" y2="80" stroke-width="3" stroke-linecap="round"/><line class="toe" x1="30" y1="76" x2="30" y2="80" stroke-width="3" stroke-linecap="round"/><line class="toe" x1="30" y1="76" x2="36" y2="80" stroke-width="3" stroke-linecap="round"/></svg></div><div class="logo-text">Better<span>Connected</span></div></div><button class="drawer-close" onclick="closeDrawer()" aria-label="Close menu">&#10005;</button></div>
+  <div class="drawer-links"><a href="/what-we-do.html">What we do</a><a href="/schools.html">Schools &amp; Trusts</a><a href="/property.html">Property &amp; Landlords</a><a href="/the-honest-bit.html">The honest bit</a><a href="/energy-explained/">Energy explained</a><a href="/who-we-work-with.html">Who we work with</a><a href="/about.html">About</a><a href="https://quotes.betterconnected.biz">Quick quote</a><a href="/metering.html">Metering Services</a><a href="/entry-criteria.html">Entry criteria</a></div>
+  <a class="drawer-cta" href="/contact.html">Talk to us &#8594;</a>
+</div>
+<div class="page-wrap">
+<div class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><span>Book a call</span></div>
+<section class="section"><div class="s-label">Book a call</div><h2>Talk to us if you want to.<br>On Teams, at a time that suits you.</h2>
+<p class="s-body">Pick who you would like to speak to, choose a time and you will get a Microsoft Teams link by email. Calls last 30 minutes. No obligation and no hard sell.</p>
+<p class="slot-note">Calls run at 10am or 4pm UK time, Monday to Wednesday, from the following week.</p>
+
+<div class="am-grid" role="group" aria-label="Choose who to speak to">
+  <button type="button" class="am-card" data-am="phil" aria-pressed="false"><h3>Phil Jones</h3><p>Energy Consultant and Corporate Energy Lead</p><span class="am-go">Book with Phil &#8594;</span></button>
+  <button type="button" class="am-card" data-am="charlene" aria-pressed="false"><h3>Charlene Jones</h3><p>Energy Portfolio Manager</p><span class="am-go">Book with Charlene &#8594;</span></button>
+  <button type="button" class="am-card" data-am="sean" aria-pressed="false"><h3>Sean Curgenven</h3><p>Energy Analyst</p><span class="am-go">Book with Sean &#8594;</span></button>
+</div>
+
+<div id="booking-wrap" aria-live="polite">
+  <iframe id="booking-frame" title="Book a Teams call" loading="lazy" src="about:blank"></iframe>
+  <p class="booking-alt">Booking form not showing? <a id="booking-link" href="#" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+</div>
+
+<p style="margin-top:2rem;font-size:0.9rem;color:var(--text-low)">Prefer not to talk? <a href="https://quotes.betterconnected.biz" style="color:var(--lime);text-decoration:underline">Get a quick quote</a> by uploading your latest bill.</p>
+</section>
+</div>
+<footer class="simple-foot">
+  &copy; Better Connections Limited. Company No. 07294707. ADR membership C35BETT02.<br>
+  <a href="https://betterconnected.biz/privacy.html">Privacy</a> &middot; <a href="https://betterconnected.biz/terms.html">Terms</a>
+</footer>
+<script>
+/* Booking links: one Microsoft Bookings service per person (Bookings page BetterConnected@bc-consultants.co.uk). */
+const BOOKING={
+  phil:"https://bookings.cloud.microsoft/book/BetterConnected@bc-consultants.co.uk/s/191w_meYBkK_zSF3lDyJ9w2",
+  charlene:"https://bookings.cloud.microsoft/book/BetterConnected@bc-consultants.co.uk/s/YHh3vG3XhEG7dZVqHftL9g2",
+  sean:"https://bookings.cloud.microsoft/book/BetterConnected@bc-consultants.co.uk/s/ey32Z-DSFEGQGNTOQ9TKIA2"
+};
+document.querySelectorAll('.am-card').forEach(b=>b.addEventListener('click',()=>{
+  const k=b.dataset.am, url=BOOKING[k];
+  document.querySelectorAll('.am-card').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+  if(!url){document.getElementById('booking-link').textContent='';document.querySelector('.booking-alt').textContent='Online booking opens soon. Call 0845 217 7525 in the meantime.';document.getElementById('booking-wrap').classList.add('show');return;}
+  document.getElementById('booking-frame').src=url;
+  document.getElementById('booking-link').href=url;
+  const w=document.getElementById('booking-wrap'); w.classList.add('show'); w.scrollIntoView({behavior:'smooth'});
+  if(typeof gtag==='function') gtag('event','book_call_choose',{manager:k});
+}));
+</script>
+<div id="cookie-banner"><div class="cb-inner">
+  <div style="flex:1;min-width:260px"><p>We use essential cookies to keep this site working. With your consent we also use Google Analytics to understand how the site is used. <a href="/cookies.html">Read our Cookie Notice</a> for full details.</p></div>
+  <div class="cb-buttons"><button class="cb-accept" onclick="acceptCookies()">Accept</button><button class="cb-reject" onclick="rejectCookies()">Essential only</button></div>
+</div></div>
+</body>
+</html>
