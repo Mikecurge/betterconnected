@@ -50,7 +50,7 @@
 <div id="portal-in" style="display:none"><h2>You are signed in<span id="portal-name"></span>.</h2><p class="s-body">Your dashboards will appear here once your organisation's data has been loaded. We will email you as soon as they are ready.</p><p class="s-body">Questions? Call 0845 217 7525 or <a href="/contact.html">talk to us</a>.</p></div>
 </section>
 <script>
-(function(){try{var h=location.hash.slice(1);if(!h)return;var p=new URLSearchParams(h);var t=p.get('id_token');history.replaceState(null,'',location.pathname);if(!t)return;var b=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');var c=JSON.parse(decodeURIComponent(escape(atob(b))));var n=c.given_name||c.name||'';document.getElementById('portal-out').style.display='none';document.getElementById('portal-in').style.display='block';if(n){document.getElementById('portal-name').textContent=', '+n;}}catch(e){}})();
+(function(){try{var h=location.hash.slice(1);if(!h)return;var p=new URLSearchParams(h);var t=p.get('id_token');history.replaceState(null,'',location.pathname);if(!t)return;var b=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');var c=JSON.parse(decodeURIComponent(escape(atob(b))));var n=c.given_name||((c.name&&String(c.name).toLowerCase()!=='unknown')?c.name:'');document.getElementById('portal-out').style.display='none';document.getElementById('portal-in').style.display='block';if(n){document.getElementById('portal-name').textContent=', '+n;}}catch(e){}})();
 </script>
 
 </div>
