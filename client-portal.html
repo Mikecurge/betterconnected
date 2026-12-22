@@ -66,16 +66,19 @@
     b.addEventListener('click',function(){
       if(ready){start();return;}
       if(busy)return;busy=true;l.textContent='Loading the film';
-      fetch(src).then(function(r){
-        if(!r.ok||!r.body)throw 0;
-        var total=+r.headers.get('Content-Length')||0,got=0,parts=[],rd=r.body.getReader();
-        return rd.read().then(function step(x){
-          if(x.done)return new Blob(parts,{type:'video/mp4'});
-          parts.push(x.value);got+=x.value.length;
-          if(total)l.textContent='Loading the film, '+Math.min(100,Math.round(got/total*100))+'%';
-          return rd.read().then(step);
-        });
-      }).then(function(f){v.src=URL.createObjectURL(f);start();}).catch(function(){v.preload='auto';start();});
+      // Large screens on a good connection get the sharper film, stored in three pieces. Everyone else gets the lighter file.
+      var c=navigator.connection||{},hd=window.innerWidth>=900&&!c.saveData&&!(c.downlink&&c.downlink<8);
+      var std=[src],big=[0,1,2].map(function(n){return '/assets/client-portal-hd-'+n+'.bin?v=9';});
+      function load(list){
+        var parts=[],got=0,totals=0,known=true;
+        return Promise.all(list.map(function(u){return fetch(u).then(function(r){if(!r.ok||!r.body)throw 0;var n=+r.headers.get('Content-Length');if(n)totals+=n;else known=false;return r;});})).then(function(rs){
+          return Promise.all(rs.map(function(r,i){var rd=r.body.getReader(),mine=parts[i]=[];return rd.read().then(function step(x){
+            if(x.done)return;mine.push(x.value);got+=x.value.length;
+            if(known)l.textContent='Loading the film, '+Math.min(100,Math.round(got/totals*100))+'%';
+            return rd.read().then(step);});}));
+        }).then(function(){return new Blob([].concat.apply([],parts),{type:'video/mp4'});});
+      }
+      (hd?load(big).catch(function(){return load(std);}):load(std)).then(function(f){v.src=URL.createObjectURL(f);start();}).catch(function(){v.preload='auto';start();});
     });
   })();</script>
   <div class="btn-row">
